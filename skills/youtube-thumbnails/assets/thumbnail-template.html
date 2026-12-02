@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  YouTube thumbnail template, 1280x720. Light background, huge dark text, one accent.
+  Edit the four text lines and the colours. Optional face: put a cut-out PNG next to this file and set FACE below.
+  Render: python3 render.py image thumbnail.html thumbnail.png --size 1280x720
+-->
+<style>
+  :root { --bg:#FFF8E7; --ink:#0E0E0E; --accent:#FF3B1F; --chip:#0E0E0E; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1280px; height:720px; overflow:hidden; background:var(--bg); }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color:var(--ink); }
+  .wrap { position:absolute; inset:0; padding:56px 64px; display:flex; flex-direction:column; justify-content:center; }
+  .chip { align-self:flex-start; background:var(--chip); color:#fff; font-size:34px; font-weight:800; padding:10px 22px; border-radius:12px; margin-bottom:22px; letter-spacing:0.5px; }
+  .head { font-size:140px; font-weight:900; line-height:0.98; letter-spacing:-3px; max-width:var(--textw, 1150px); }
+  .head .hl { color:var(--accent); }
+  .sub { font-size:40px; font-weight:700; margin-top:22px; color:#3a3a3a; max-width:var(--textw, 1150px); }
+  .face { position:absolute; right:0; bottom:0; height:100%; object-fit:contain; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="chip" id="chip"></div>
+  <div class="head" id="head"></div>
+  <div class="sub" id="sub"></div>
+</div>
+<script>
+// Example text and numbers only, not real: replace with the video's real promise. Keep the headline to 3 to 6 words.
+const T = {
+  chip: "CASE STUDY",
+  head: "0 to 10K users\nwith no ads",
+  highlight: "10K",
+  sub: "The exact 3-step system",
+  FACE: "",            // e.g. "face.png" (a cut-out with transparent background). Empty = text only.
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.getElementById("chip").textContent = T.chip;
+document.getElementById("chip").style.display = T.chip ? "" : "none";
+document.getElementById("head").innerHTML = esc(T.head).replace(esc(T.highlight || "\u0000"), () => `<span class="hl">${esc(T.highlight || "")}</span>`).replace(/\n/g, "<br>");
+document.getElementById("sub").textContent = T.sub;
+if (T.FACE) {
+  const img = document.createElement("img"); img.className = "face"; img.src = T.FACE; document.body.appendChild(img);
+  document.documentElement.style.setProperty("--textw", "760px");
+}
+</script>
+</body>
+</html>

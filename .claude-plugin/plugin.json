@@ -1,0 +1,10 @@
+{
+  "name": "content-marketing-skills",
+  "version": "1.0.0",
+  "description": "Content marketing skills for AI agents: viral hooks, reel scripts, AI reel generator, YouTube transcripts, viral content finder, reel review, thumbnails, repurposing, scheduling, comment-to-DM, analytics. By ApsteQ.",
+  "author": { "name": "ApsteQ (Arsh Singh)", "url": "https://apsteq.com" },
+  "homepage": "https://apsteq.com",
+  "repository": "https://github.com/Arsh-Singh1/content-marketing-skills",
+  "license": "MIT",
+  "keywords": ["content-marketing", "social-media", "viral-hooks", "youtube-transcript", "ai-reel-generator", "claude-skills", "agent-skills"]
+}

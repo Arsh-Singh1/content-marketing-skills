@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  Reel template for render.py. 1080x1920, everything driven by window.seek(t).
+  Edit SCENES and THEME. Each scene: from/to (seconds), a type, and its fields.
+  Types: "title" (big words, one word highlighted), "number" (counts up), "list" (lines appear one by one),
+         "bars" (bar chart grows), "type" (typing effect), "image" (a screenshot in a phone frame, slowly zooming),
+         "cta" (end card). Every scene drifts slowly after its entrance, so the screen never sits still.
+  Preview in a browser: open the file, it plays on a loop. Render: python3 render.py video reel.html reel.mp4 --seconds <last "to">
+-->
+<style>
+  :root { --bg:#F6F4EF; --ink:#111; --accent:#FF4D2E; --muted:#6B6B6B; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color:var(--ink); }
+  #stage { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 90px 380px; } /* bottom 380px stays clear of app buttons and captions */
+  .big { font-size:150px; font-weight:900; line-height:1.02; letter-spacing:-3px; }
+  .mid { font-size:96px; font-weight:800; line-height:1.1; letter-spacing:-1px; }
+  .small { font-size:56px; font-weight:600; color:var(--muted); margin-top:36px; }
+  .hl { color:var(--accent); }
+  .row { font-size:80px; font-weight:800; margin:22px 0; }
+  .bar { height:90px; background:var(--accent); border-radius:14px; margin:20px 0 6px; }
+  .barlabel { font-size:52px; font-weight:700; }
+  .caret { display:inline-block; width:8px; height:1em; background:var(--ink); vertical-align:-0.12em; margin-left:6px; }
+  .phone { width:620px; height:1240px; border-radius:64px; border:16px solid var(--ink); overflow:hidden; align-self:center; background:#fff; margin-top:30px; }
+  .phone img { width:100%; height:100%; object-fit:cover; transform-origin:50% 30%; }
+  #progress { position:absolute; left:0; bottom:0; height:12px; background:var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="progress"></div>
+<script>
+// Example numbers only: replace every number with a real, checkable one.
+const SCENES = [
+  { from: 0,   to: 3,   type: "title",  text: "This app made $40K", highlight: "$40K", sub: "with zero ads" },
+  { from: 3,   to: 6.5, type: "number", prefix: "", value: 12000, suffix: " downloads", sub: "in its first month" },
+  { from: 6.5, to: 11,  type: "list",   title: "What they did", items: ["1. One clear promise", "2. 3 posts a day", "3. Replied to every review"] },
+  { from: 11,  to: 15,  type: "bars",   title: "Downloads per week", bars: [["Week 1", 0.2], ["Week 2", 0.45], ["Week 3", 1]] },
+  { from: 15,  to: 18,  type: "type",   text: "Copy the system, not the app." },
+  // { from: 18, to: 21, type: "image", src: "screenshot.png", caption: "Here's the screen" },  // a PNG next to this file
+  { from: 18,  to: 21,  type: "cta",    text: "Follow for one teardown a day", sub: "Part 2 tomorrow" },
+];
+const TOTAL = SCENES[SCENES.length - 1].to;
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);           // ease-out
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function enter(el, k) { el.style.opacity = ease(k * 1.4); el.style.transform = `translateY(${(1 - ease(k)) * 60}px) scale(${0.96 + 0.04 * ease(k)})`; }
+
+function draw(s, t) {
+  const local = t - s.from, k = local / 0.45;               // 0.45 s entrance
+  const st = document.getElementById("stage");
+  if (s.type === "title") {
+    const txt = esc(s.text).replace(esc(s.highlight || "\u0000"), () => `<span class="hl">${esc(s.highlight || "")}</span>`);
+    st.innerHTML = `<div class="big">${txt}</div>` + (s.sub ? `<div class="small">${esc(s.sub)}</div>` : "");
+    enter(st.firstChild, k); if (st.children[1]) enter(st.children[1], k - 0.6);
+  } else if (s.type === "number") {
+    const n = Math.round(s.value * ease(local / 1.2));
+    st.innerHTML = `<div class="big hl">${esc(s.prefix || "")}${n.toLocaleString("en-US")}${esc(s.suffix || "")}</div><div class="small">${esc(s.sub || "")}</div>`;
+    enter(st.firstChild, k); enter(st.children[1], k - 0.8);
+  } else if (s.type === "list") {
+    st.innerHTML = `<div class="mid">${esc(s.title)}</div>` + s.items.map(i => `<div class="row">${esc(i)}</div>`).join("");
+    enter(st.children[0], k);
+    s.items.forEach((_, i) => enter(st.children[i + 1], (local - 0.6 - i * 0.9) / 0.45));
+  } else if (s.type === "bars") {
+    st.innerHTML = `<div class="mid">${esc(s.title)}</div>` + s.bars.map(([l]) => `<div class="bar"></div><div class="barlabel">${esc(l)}</div>`).join("");
+    enter(st.children[0], k);
+    s.bars.forEach(([_, v], i) => { st.querySelectorAll(".bar")[i].style.width = `${ease((local - 0.5 - i * 0.5) / 0.8) * v * 100}%`; });
+  } else if (s.type === "type") {
+    const chars = Math.floor(clamp((local - 0.2) / 1.6) * s.text.length);
+    const blink = Math.floor(local * 2) % 2 === 0 ? 1 : 0;
+    st.innerHTML = `<div class="big">${esc(s.text.slice(0, chars))}<span class="caret" style="opacity:${blink}"></span></div>`;
+  } else if (s.type === "image") {
+    st.innerHTML = (s.caption ? `<div class="mid">${esc(s.caption)}</div>` : "") + `<div class="phone"><img src="${esc(s.src)}"></div>`;
+    [...st.children].forEach((el, i) => enter(el, k - i * 0.4));
+    st.querySelector("img").style.transform = `scale(${1 + 0.12 * clamp(local / (s.to - s.from))})`;
+  } else if (s.type === "cta") {
+    st.innerHTML = `<div class="mid">${esc(s.text)}</div><div class="small hl">${esc(s.sub || "")}</div>`;
+    enter(st.firstChild, k); enter(st.children[1], k - 0.6);
+  }
+}
+
+window.seek = function (t) {
+  const s = SCENES.find(x => t >= x.from && t < x.to) || SCENES[SCENES.length - 1];
+  draw(s, t);
+  const drift = clamp((t - s.from) / (s.to - s.from));
+  document.getElementById("stage").style.transform = `scale(${1 + 0.035 * drift}) translateY(${-14 * drift}px)`;
+  document.getElementById("progress").style.width = `${clamp(t / TOTAL) * 100}%`;
+};
+
+// Live preview when opened in a normal browser (render.py ignores this and calls seek itself).
+if (!navigator.webdriver) { const t0 = performance.now(); (function loop() { window.seek(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); })(); }
+else window.seek(0);
+</script>
+</body>
+</html>

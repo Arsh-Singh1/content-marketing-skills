@@ -1,0 +1,18 @@
+{
+  "name": "content-marketing-skills",
+  "owner": {
+    "name": "ApsteQ (Arsh Singh)",
+    "url": "https://apsteq.com"
+  },
+  "metadata": {
+    "description": "Content marketing skills for AI agents: viral hooks, reel scripts, AI reel generator, YouTube transcripts, viral content finder, reel review, YouTube thumbnails, repurposing, scheduling, comment-to-DM and analytics",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "content-marketing-skills",
+      "description": "13 content marketing skills for Reels, TikTok, YouTube and LinkedIn: hooks, scripts, code-animated reels, transcripts, outlier finder, reel review, thumbnails, repurposing, calendar, comment-to-DM, analytics. No API keys. By ApsteQ.",
+      "source": "./"
+    }
+  ]
+}
