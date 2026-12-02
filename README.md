@@ -112,8 +112,11 @@ The helper scripts are in [`scripts/`](scripts): `content.py` (transcripts, outl
 
 ## More from ApsteQ
 
-- [app-marketing-skills](https://github.com/Arsh-Singh1/app-marketing-skills): ASO audits, App Store keywords, screenshots, review replies and launch plans for app founders.
-- More packs are on the way. ⭐ Star this repo to hear about them.
+- [app-marketing-skills](https://github.com/Arsh-Singh1/app-marketing-skills): ASO audits, App Store keywords, screenshots and launch plans for app founders.
+- [lead-generation-skills](https://github.com/Arsh-Singh1/lead-generation-skills): find B2B leads from free data, cold email that gets replies, deliverability.
+- [local-business-marketing-skills](https://github.com/Arsh-Singh1/local-business-marketing-skills): Google Business Profile, Google reviews, local SEO and a mobile landing page test for local businesses.
+- [job-search-skills](https://github.com/Arsh-Singh1/job-search-skills): find and score jobs, tailor your resume, interview prep and salary negotiation.
+- ⭐ Star this repo to hear about new packs.
 
 Want it run for you every day? We built [HypeMyBrand](https://hypemybrand.com) at ApsteQ: a marketing team in an app that reads your website, plans, then makes the posts and reels.
 
