@@ -1,6 +1,6 @@
 # Content Marketing Skills for Claude Code, Codex and AI agents
 
-**Free content marketing skills that turn your AI agent into a content team.** Viral hooks, Reels and TikTok scripts, an AI reel generator that animates videos with code, YouTube transcripts, a viral content finder, reel review, YouTube thumbnails, content repurposing, a content calendar, comment-to-DM funnels and social media analytics.
+**13 free content marketing skills that turn your AI agent into a content team.** Viral hooks, Reels and TikTok scripts, an AI reel generator that animates videos with code, YouTube transcripts, a viral content finder, reel review, YouTube thumbnails, content repurposing, a content calendar, comment-to-DM funnels and social media analytics.
 
 Built by [ApsteQ](https://apsteq.com), a marketing agency, from the content system we run for our own channels and clients. Made by [Arsh Singh](https://github.com/Arsh-Singh1).
 
@@ -71,6 +71,24 @@ Then try:
 | [social-media-scheduler](skills/social-media-scheduler) | Cadence, best times, and a content calendar for Google Sheets; schedule free on each platform | "Plan a month of content" |
 | [comment-to-dm](skills/comment-to-dm) | "Comment GUIDE" keyword funnels: caption, DM flow, ManyChat setup | "Set up comment to DM" |
 | [social-media-analytics](skills/social-media-analytics) | Reads your own numbers and says what to do more of, what to stop and what to test | "Why isn't my Instagram growing?" |
+
+## Use one skill by name
+
+You don't have to remember names: ask in plain English and your agent picks the right skill. To call one directly:
+
+| Where | How |
+|---|---|
+| Claude Code (installed with `npx skills` or by hand) | Type `/viral-hooks`, or say "Use the viral-hooks skill" |
+| Claude Code (installed as a plugin) | Type `/content-marketing-skills:viral-hooks` |
+| Codex, Cursor, Gemini CLI and others | Say "Use the viral-hooks skill" |
+
+Example: *"Use the viral-hooks skill. Give me 10 hooks for a video about saving money"*
+
+**Want only one skill?** Install just that one:
+```bash
+npx skills add Arsh-Singh1/content-marketing-skills --skill viral-hooks
+```
+Add `-g` to install it for every project on your computer, or `--list` to see all 13 skills first.
 
 ## How the pieces fit
 
